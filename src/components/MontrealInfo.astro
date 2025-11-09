@@ -1,0 +1,164 @@
+---
+import svgRedStar from '../assets/red-star.svg'
+import svgPinkStar from '../assets/pink-star.svg'
+import { montrealInfo } from '../wedding-data'
+---
+
+<section class="py-20 relative bg-[var(--blue)]" id="montreal">
+  <div class="max-w-6xl mx-auto p-4">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">
+        <span class="relative inline-block">
+          <span class="absolute bg-[var(--yellow)] w-full h-[50%] left-0 bottom-0 z-1"></span>
+          <span class="relative z-5">All About Montreal</span>
+        </span>
+      </h2>
+    </div>
+
+    <!-- Where to Stay Section -->
+    <div class="mb-20">
+      <div class="bg-white border-3 border-black p-8 relative max-w-3xl mx-auto">
+        <div class="size-2 bg-white border-2 border-black absolute -top-2 -right-2"></div>
+        <div class="size-2 bg-white border-2 border-black absolute -top-2 -left-2"></div>
+        <div class="size-2 bg-white border-2 border-black absolute -bottom-2 -left-2"></div>
+        <div class="size-2 bg-white border-2 border-black absolute -bottom-2 -right-2"></div>
+        
+        <h3 class="text-2xl md:text-3xl font-bold mb-6">Where to Stay / Neighbourhoods</h3>
+        <p class="text-lg leading-relaxed text-gray-600 italic">
+          [Add your accommodation recommendations and neighbourhood information here]
+        </p>
+      </div>
+    </div>
+
+    <!-- Intro Section with Photo -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-20">
+      <div>
+        <div class="bg-white border-3 border-black p-8 relative">
+          <div class="size-2 bg-white border-2 border-black absolute -top-2 -right-2"></div>
+          <div class="size-2 bg-white border-2 border-black absolute -top-2 -left-2"></div>
+          <div class="size-2 bg-white border-2 border-black absolute -bottom-2 -left-2"></div>
+          <div class="size-2 bg-white border-2 border-black absolute -bottom-2 -right-2"></div>
+          
+          <p class="text-lg leading-relaxed">{montrealInfo.intro}</p>
+        </div>
+      </div>
+
+      <div class="md:order-first">
+        <div class="relative p-4 bg-white border-3 border-black">
+          <div class="size-2 bg-white border-2 border-black absolute -top-2 -right-2"></div>
+          <div class="size-2 bg-white border-2 border-black absolute -top-2 -left-2"></div>
+          <div class="size-2 bg-white border-2 border-black absolute -bottom-2 -left-2"></div>
+          <div class="size-2 bg-white border-2 border-black absolute -bottom-2 -right-2"></div>
+          
+          <div id="montreal-intro" class="w-full h-[300px] md:h-[350px] border-2 border-black"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Eating & Drinking Section with Photo -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start mb-20">
+      <div>
+        <div class="relative p-4 bg-white border-3 border-black">
+          <div class="size-2 bg-white border-2 border-black absolute -top-2 -right-2"></div>
+          <div class="size-2 bg-white border-2 border-black absolute -top-2 -left-2"></div>
+          <div class="size-2 bg-white border-2 border-black absolute -bottom-2 -left-2"></div>
+          <div class="size-2 bg-white border-2 border-black absolute -bottom-2 -right-2"></div>
+          
+          <div id="montreal-food" class="w-full h-[300px] md:h-[350px] border-2 border-black"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="bg-white border-3 border-black p-8 relative">
+          <img src={svgRedStar.src} width="50" alt="star" class="absolute -top-4 right-4" />
+          
+          <div class="size-2 bg-white border-2 border-black absolute -top-2 -right-2"></div>
+          <div class="size-2 bg-white border-2 border-black absolute -top-2 -left-2"></div>
+          <div class="size-2 bg-white border-2 border-black absolute -bottom-2 -left-2"></div>
+          <div class="size-2 bg-white border-2 border-black absolute -bottom-2 -right-2"></div>
+          
+          <h3 class="text-2xl md:text-3xl font-bold mb-6">Eating & Drinking</h3>
+          
+          <div class="mb-6">
+            <h4 class="text-xl font-semibold mb-3">Restaurants & Cafés:</h4>
+            <ul class="grid grid-cols-1 md:grid-cols-2 gap-2 text-base">
+              {montrealInfo.restaurants.map(place => (
+                <li class="flex items-start">
+                  <span class="mr-2">•</span>
+                  <span>{place}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-6 border-t-2 border-black">
+            <h4 class="text-xl font-semibold mb-3">Desserts:</h4>
+            <ul class="space-y-2 text-base">
+              {montrealInfo.desserts.map(place => (
+                <li class="flex items-start">
+                  <span class="mr-2">•</span>
+                  <span>{place}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activities Section with Photo -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+      <div>
+        <div class="bg-white border-3 border-black p-8 relative">
+          <div class="size-2 bg-white border-2 border-black absolute -top-2 -right-2"></div>
+          <div class="size-2 bg-white border-2 border-black absolute -top-2 -left-2"></div>
+          <div class="size-2 bg-white border-2 border-black absolute -bottom-2 -left-2"></div>
+          <div class="size-2 bg-white border-2 border-black absolute -bottom-2 -right-2"></div>
+          
+          <h3 class="text-2xl md:text-3xl font-bold mb-6">What To See & Do</h3>
+          
+          <ul class="grid grid-cols-1 gap-3 text-lg">
+            {montrealInfo.activities.map(activity => (
+              <li class="flex items-start">
+                <span class="mr-2 text-xl">✦</span>
+                <span>{activity}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="md:order-first md:order-last">
+        <div class="relative p-4 bg-white border-3 border-black">
+          <div class="size-2 bg-white border-2 border-black absolute -top-2 -right-2"></div>
+          <div class="size-2 bg-white border-2 border-black absolute -top-2 -left-2"></div>
+          <div class="size-2 bg-white border-2 border-black absolute -bottom-2 -left-2"></div>
+          <div class="size-2 bg-white border-2 border-black absolute -bottom-2 -right-2"></div>
+          
+          <div id="montreal-activities" class="w-full h-[300px] md:h-[400px] border-2 border-black"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <img src={svgPinkStar.src} alt="star" width="50" class="absolute -bottom-4 left-10" />
+</section>
+
+<style>
+  #montreal-intro {
+    background-image: url('https://images.pexels.com/photos/1519088/pexels-photo-1519088.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+    background-position: center;
+    background-size: cover;
+  }
+  #montreal-food {
+    background-image: url('https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+    background-position: center;
+    background-size: cover;
+  }
+  #montreal-activities {
+    background-image: url('https://images.pexels.com/photos/1519088/pexels-photo-1519088.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+    background-position: center;
+    background-size: cover;
+  }
+</style>
+

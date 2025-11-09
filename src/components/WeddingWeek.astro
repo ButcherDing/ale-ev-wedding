@@ -1,0 +1,78 @@
+---
+import svgBlueStarCard from '../assets/blue-star-card.svg'
+import svgPinkStar from '../assets/pink-star.svg'
+import { weddingWeek } from '../wedding-data'
+---
+
+<section class="py-20 relative" id="wedding-week">
+  <div class="max-w-6xl mx-auto p-4">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">
+        <span class="relative inline-block">
+          <span class="absolute bg-[var(--blue)] w-full h-[50%] left-0 bottom-0 z-1"></span>
+          <span class="relative z-5">All About The Wedding Week!</span>
+        </span>
+      </h2>
+    </div>
+
+    <div class="space-y-20">
+      {weddingWeek.map((event, index) => (
+        <div class={`grid grid-cols-1 md:grid-cols-2 gap-8 items-center ${index % 2 === 1 ? 'md:flex-row-reverse' : ''}`}>
+          <div class={`${index % 2 === 1 ? 'md:order-2' : 'md:order-1'}`}>
+            <div class="bg-white border-3 border-black p-8 relative">
+              <div class="size-2 bg-white border-2 border-black absolute -top-2 -right-2"></div>
+              <div class="size-2 bg-white border-2 border-black absolute -top-2 -left-2"></div>
+              <div class="size-2 bg-white border-2 border-black absolute -bottom-2 -left-2"></div>
+              <div class="size-2 bg-white border-2 border-black absolute -bottom-2 -right-2"></div>
+              
+              <img src={svgBlueStarCard.src} width="40" alt="star" class="absolute -top-4 right-4" />
+              
+              <h3 class="text-2xl md:text-3xl font-bold mb-3">{event.title}</h3>
+              <p class="text-xl font-semibold mb-2 text-gray-700">{event.date} - {event.time}</p>
+              <p class="text-lg leading-relaxed mb-4">{event.description}</p>
+              {event.address && (
+                <div class="mt-4 p-4 bg-[var(--yellow)] border-2 border-black">
+                  <p class="font-semibold">Address:</p>
+                  <p>{event.address}</p>
+                </div>
+              )}
+              {event.note && (
+                <p class="text-sm italic mt-3 text-gray-600">({event.note})</p>
+              )}
+            </div>
+          </div>
+
+          <div class={`${index % 2 === 1 ? 'md:order-1' : 'md:order-2'}`}>
+            <div class="relative p-4 bg-white border-3 border-black">
+              <div class="size-2 bg-white border-2 border-black absolute -top-2 -right-2"></div>
+              <div class="size-2 bg-white border-2 border-black absolute -top-2 -left-2"></div>
+              <div class="size-2 bg-white border-2 border-black absolute -bottom-2 -left-2"></div>
+              <div class="size-2 bg-white border-2 border-black absolute -bottom-2 -right-2"></div>
+              
+              <div class={`event-photo event-${index} w-full h-[300px] md:h-[350px] border-2 border-black`}></div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <img src={svgPinkStar.src} alt="star" width="50" class="absolute -bottom-4 right-10" />
+</section>
+
+<style>
+  .event-photo {
+    background-position: center;
+    background-size: cover;
+  }
+  .event-0 {
+    background-image: url('https://images.pexels.com/photos/2306281/pexels-photo-2306281.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+  }
+  .event-1 {
+    background-image: url('https://images.pexels.com/photos/1267697/pexels-photo-1267697.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+  }
+  .event-2 {
+    background-image: url('https://images.pexels.com/photos/2959192/pexels-photo-2959192.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+  }
+</style>
+

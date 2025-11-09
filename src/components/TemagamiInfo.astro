@@ -1,0 +1,74 @@
+---
+import svgBlueStarCard from '../assets/blue-star-card.svg'
+import svgPinkStar from '../assets/pink-star.svg'
+import svgRedStar from '../assets/red-star.svg'
+import { temagamiInfo } from '../wedding-data'
+---
+
+<section class="py-20 relative" id="temagami">
+  <div class="max-w-6xl mx-auto p-4">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">
+        <span class="relative inline-block">
+          <span class="absolute bg-[var(--blue)] w-full h-[50%] left-0 bottom-0 z-1"></span>
+          <span class="relative z-5">Our Plans After - Lake Temagami</span>
+        </span>
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+      <div>
+        <div class="bg-white border-3 border-black p-8 relative">
+          <img src={svgBlueStarCard.src} width="50" alt="star" class="absolute -top-4 right-4" />
+          
+          <div class="size-2 bg-white border-2 border-black absolute -top-2 -right-2"></div>
+          <div class="size-2 bg-white border-2 border-black absolute -top-2 -left-2"></div>
+          <div class="size-2 bg-white border-2 border-black absolute -bottom-2 -left-2"></div>
+          <div class="size-2 bg-white border-2 border-black absolute -bottom-2 -right-2"></div>
+          
+          <h3 class="text-2xl md:text-3xl font-bold mb-4">{temagamiInfo.title}</h3>
+          <p class="text-xl font-semibold mb-4 text-gray-700">{temagamiInfo.date} • {temagamiInfo.duration}</p>
+          
+          <div class="space-y-4 text-lg leading-relaxed">
+            <p>{temagamiInfo.description}</p>
+            
+            <div class="p-4 bg-[var(--yellow)] border-2 border-black my-6">
+              <p class="font-semibold mb-2">⚠️ Important:</p>
+              <p>{temagamiInfo.warning}</p>
+            </div>
+            
+            <p class="font-semibold">{temagamiInfo.capacity}</p>
+            
+            <div class="mt-6 p-4 bg-white border-2 border-black">
+              <p class="italic">{temagamiInfo.note}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="relative p-4 bg-white border-3 border-black">
+          <img src={svgRedStar.src} width="60" alt="star" class="absolute -bottom-2 -left-2 z-10" />
+          
+          <div class="size-2 bg-white border-2 border-black absolute -top-2 -right-2"></div>
+          <div class="size-2 bg-white border-2 border-black absolute -top-2 -left-2"></div>
+          <div class="size-2 bg-white border-2 border-black absolute -bottom-2 -left-2"></div>
+          <div class="size-2 bg-white border-2 border-black absolute -bottom-2 -right-2"></div>
+          
+          <div id="temagami-photo" class="w-full h-[400px] md:h-[500px] border-2 border-black"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <img src={svgPinkStar.src} alt="star" width="50" class="absolute -bottom-4 right-10" />
+</section>
+
+<style>
+  #temagami-photo {
+    background-image: url('https://images.pexels.com/photos/1566837/pexels-photo-1566837.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+    background-position: center;
+    background-size: cover;
+  }
+</style>
+

@@ -1,12 +1,11 @@
 ---
 import logoStar from '../assets/logo-star.svg'
 import svgPinkStar from '../assets/pink-star.svg'
-import { author, buy } from '../sample'
 
 const links = [
-    { name: 'About', path: '/', target: '_self' },
-    { name: 'Blog', path: '/blog/', target: '_self' },
-    { name: 'Hire Me', path: '/#', target: '_self' },
+    { name: 'Wedding Week', path: '/#wedding-week', target: '_self' },
+    { name: 'Montreal', path: '/#montreal', target: '_self' },
+    { name: 'Lake Temagami', path: '/#temagami', target: '_self' },
 ]
 
 const { pathname } = Astro.url
@@ -29,7 +28,7 @@ const { pathname } = Astro.url
         <nav class="flex w-full items-center p-2 md:p-0">
             <div class="flex-1 font-bold">
                 <a href="/" class="flex items-center gap-2 pl-3">
-                    <img src={logoStar.src} alt="logo" width="26" /> {author.nickname}
+                    <img src={logoStar.src} alt="logo" width="26" /> Ev & Ale
                 </a>
             </div>
             <a href="#" class="flex md:hidden" id="menu-open">
